@@ -1,2 +1,4 @@
 node_modules/
 data/site-ports.json
+data/systemd-pins.json
+data/commands.json

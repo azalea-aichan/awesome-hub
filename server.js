@@ -1152,10 +1152,16 @@ async function hostedFavicon(target) {
   return null;
 }
 
+const systemd = require('./systemd')({ dataDir: DATA, send, readBody });
+const terminal = require('./terminal')({ dataDir: DATA, send, readBody });
+
 const hubServer = http.createServer(async (req, res) => {
   try {
     const p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     const query = new URL(req.url, 'http://x').searchParams;
+
+    if (p === '/api/systemd' || p.startsWith('/api/systemd/')) return systemd.handle(req, res, p, query);
+    if (p === '/api/term' || p.startsWith('/api/term/')) return terminal.handle(req, res, p);
 
     if (p.startsWith('/__page_api/')) {
       const parsedUrl = new URL(req.url, 'http://x');
@@ -1361,6 +1367,8 @@ const hubServer = http.createServer(async (req, res) => {
     send(res, e.status || 500, JSON.stringify({ error: e.message }));
   }
 });
+
+terminal.attach(hubServer);
 
 restoreSiteServers().then(() => restoreNodeApps()).then(() => {
   hubServer.listen(PORT, HOST, () => {

@@ -12,12 +12,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Awesome Hub">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/systemd.css">
+<link rel="stylesheet" href="/terminal.css">
 </head>
 <body>
 <header>
   <div class="brand"><img src="/icons/icon.svg" alt="" width="38" height="38"><h1>AWESOME HUB</h1></div>
   <div class="tools">
     <button id="btnTheme" class="iconbtn" type="button" aria-label="Change theme"></button>
+    <button id="btnSystem" class="iconbtn" type="button" aria-label="Services" title="Services" hidden></button>
     <button id="btnGear" class="iconbtn" type="button" aria-label="Edit mode" aria-pressed="false"></button>
   </div>
 </header>
@@ -26,6 +29,8 @@
   <div id="grid"></div>
   <p id="empty" class="hint" hidden>No apps yet. Select the gear, then + to add one.</p>
 </main>
+
+<dialog id="sysDlg" class="sysdlg" aria-label="System services"></dialog>
 
 <dialog id="dlg">
   <form id="frm">
@@ -118,5 +123,7 @@
   </form>
 </dialog>
 <script src="/app.js"></script>
+<script src="/systemd.js"></script>
+<script src="/terminal.js"></script>
 </body>
 </html>
