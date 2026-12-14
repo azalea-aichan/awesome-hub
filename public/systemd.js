@@ -1,4 +1,4 @@
-// awesome-hub: services panel (systemd). Button appears next to the gear while edit mode is on.
+// awesome-hub: services panel (systemd). The button sits next to the gear and is always visible.
 (() => {
   const $ = s => document.querySelector(s);
   const gear = $('#btnGear'), btn = $('#btnSystem'), dlg = $('#sysDlg');
@@ -24,10 +24,8 @@
   const svg = n => { const t = document.createElement('template'); t.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`; return t.content.firstChild; };
   btn.append(svg('server'));
 
-  // Show the button only while edit mode is on (watches the gear's pressed state, no changes to app.js needed).
-  const sync = () => { btn.hidden = gear.getAttribute('aria-pressed') !== 'true'; };
-  new MutationObserver(sync).observe(gear, { attributes: true, attributeFilter: ['aria-pressed'] });
-  sync();
+  // The Services button is always visible (it no longer depends on edit mode).
+  btn.hidden = false;
 
   const h = (tag, props, ...kids) => {
     const e = document.createElement(tag);
